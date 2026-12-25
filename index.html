@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRONE TEAM | KEMET RP — بوابة التقارير</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,4 58,19 58,45 32,60 6,45 6,19' fill='%230b0f17' stroke='%23f5c400' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='none' stroke='%23f5c400' stroke-width='3'/%3E%3Ccircle cx='20' cy='21' r='4' fill='none' stroke='%23f5c400' stroke-width='2.5'/%3E%3Ccircle cx='44' cy='21' r='4' fill='none' stroke='%23f5c400' stroke-width='2.5'/%3E%3Ccircle cx='20' cy='43' r='4' fill='none' stroke='%23f5c400' stroke-width='2.5'/%3E%3Ccircle cx='44' cy='43' r='4' fill='none' stroke='%23f5c400' stroke-width='2.5'/%3E%3Cline x1='24' y1='25' x2='28' y2='28' stroke='%23f5c400' stroke-width='2.5'/%3E%3Cline x1='40' y1='25' x2='36' y2='28' stroke='%23f5c400' stroke-width='2.5'/%3E%3Cline x1='24' y1='39' x2='28' y2='36' stroke='%23f5c400' stroke-width='2.5'/%3E%3Cline x1='40' y1='39' x2='36' y2='36' stroke='%23f5c400' stroke-width='2.5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080c14;
+      --bg-2: #0d1320;
+      --card: #121826;
+      --card-2: #172033;
+      --border: #25324a;
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --gold: #f5c400;
+      --gold-hover: #ffd633;
+      --gold-dim: rgba(245, 196, 0, 0.14);
+      --gold-glow: rgba(245, 196, 0, 0.25);
+      --text: #f3f4f6;
+      --muted: #94a3b8;
+      --ok: #10b981;
+      --ok-bg: rgba(16, 185, 129, 0.13);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.13);
+      --err: #ef4444;
+      --err-bg: rgba(239, 68, 68, 0.13);
+      --radius: 14px;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(245, 196, 0, 0.09), transparent 45%),
+        radial-gradient(circle at 15% 90%, rgba(30, 64, 175, 0.12), transparent 40%),
+        linear-gradient(180deg, #070a11 0%, #0b101b 100%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(245, 196, 0, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 196, 0, 0.025) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app-wrap {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ========= Buttons & Inputs ========= */
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #dbe4f0;
+      margin-bottom: 6px;
+    }
+
+    .req {
+      color: var(--gold);
+      margin-right: 3px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: #0b111d;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      border-radius: 10px;
+      padding: 11px 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-dim);
+      background: #0d1424;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #64748b;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.2s, border-color 0.2s, opacity 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #090d16;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--gold-hover);
+      box-shadow: 0 6px 20px var(--gold-glow);
+    }
+
+    .btn-ghost {
+      background: var(--card-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-danger {
+      background: var(--err-bg);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(239, 68, 68, 0.25);
+    }
+
+    .btn-ok {
+      background: var(--ok-bg);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* ========= Spinner ========= */
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid rgba(9, 13, 22, 0.25);
+      border-top-color: #090d16;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+
+    .spinner-light {
+      border: 2.5px solid rgba(255, 255, 255, 0.2);
+      border-top-color: var(--gold);
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ========= Login Screen ========= */
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(18, 24, 38, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(245, 196, 0, 0.35);
+      border-radius: 18px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow), 0 0 40px rgba(245, 196, 0, 0.06);
+    }
+
+    .brand-center {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .brand-logo {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 12px;
+      filter: drop-shadow(0 0 14px rgba(245, 196, 0, 0.32));
+    }
+
+    .brand-title {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.6px;
+      direction: ltr;
+    }
+
+    .brand-subtitle {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .info-box {
+      background: rgba(15, 36, 58, 0.55);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.83rem;
+      color: #cfe8f7;
+      margin-bottom: 20px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .warn-box {
+      background: var(--warn-bg);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.83rem;
+      color: #fde68a;
+      margin-bottom: 18px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .password-wrap input {
+      padding-left: 44px;
+    }
+
+    .pw-toggle {
+      position: absolute;
+      left: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 6px;
+      font-size: 0.95rem;
+      line-height: 1;
+    }
+
+    .pw-toggle:hover {
+      color: var(--gold);
+    }
+
+    .alert {
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      margin-top: 14px;
+      border: 1px solid transparent;
+    }
+
+    .alert-err {
+      background: var(--err-bg);
+      color: #fecaca;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .alert-ok {
+      background: var(--ok-bg);
+      color: #a7f3d0;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .alert-gold {
+      background: var(--gold-dim);
+      color: #fef08a;
+      border-color: rgba(245, 196, 0, 0.4);
+    }
+
+    .login-footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: #64748b;
+    }
+
+    /* ========= Header & Layout ========= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 16, 27, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .top-brand svg {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+
+    .top-brand-name {
+      font-weight: 800;
+      color: var(--gold);
+      font-size: 1.02rem;
+      direction: ltr;
+      line-height: 1.2;
+    }
+
+    .top-brand-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .top-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .user-pill {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.84rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .user-code {
+      color: var(--gold);
+      font-weight: 800;
+      direction: ltr;
+    }
+
+    .role-tag {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .role-admin {
+      background: var(--gold-dim);
+      color: var(--gold);
+      border: 1px solid rgba(245, 196, 0, 0.35);
+    }
+
+    .role-pilot {
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .main-container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 20px 18px 48px;
+    }
+
+    /* ========= Tabs ========= */
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: #3a4c6e;
+    }
+
+    .tab-btn.active {
+      background: var(--gold-dim);
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    /* ========= Cards & Grid ========= */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .card-subtitle {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .span-2 {
+      grid-column: span 2;
+    }
+
+    @media (max-width: 720px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .span-2 {
+        grid-column: span 1;
+      }
+      .login-card {
+        padding: 24px 18px;
+      }
+    }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .draft-status {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* ========= KPI Stats ========= */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .stat-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin-top: 2px;
+      line-height: 1.2;
+    }
+
+    .stat-gold { color: var(--gold); }
+    .stat-warn { color: var(--warn); }
+    .stat-ok { color: var(--ok); }
+    .stat-err { color: var(--err); }
+
+    /* ========= Filters & Table ========= */
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .toolbar input {
+      flex: 1 1 220px;
+      min-width: 180px;
+    }
+
+    .toolbar select {
+      flex: 0 1 180px;
+      min-width: 140px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 0.88rem;
+    }
+
+    thead th {
+      background: #0b111d;
+      color: var(--gold);
+      text-align: right;
+      padding: 12px 14px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr.clickable {
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    tbody tr.clickable:hover {
+      background: rgba(245, 196, 0, 0.05);
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-pending { background: var(--warn-bg); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .badge-approved { background: var(--ok-bg); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .badge-rejected { background: var(--err-bg); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
+    .badge-inactive { background: rgba(148, 163, 184, 0.14); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 18px;
+      color: var(--muted);
+    }
+
+    /* ========= Modal ========= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 90;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid rgba(245, 196, 0, 0.35);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-close {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .modal-close:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 560px) {
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .detail-item {
+      background: #0b111d;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .detail-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .detail-value {
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .detail-notes {
+      background: #0b111d;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 12px 14px;
+      white-space: pre-wrap;
+      font-size: 0.91rem;
+      margin-bottom: 16px;
+    }
+
+    .cred-box {
+      background: #0b111d;
+      border: 1px dashed var(--gold);
+      border-radius: 10px;
+      padding: 14px;
+      margin: 12px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .evidence-link {
+      color: var(--gold);
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
+    /* ========= Toast ========= */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      z-index: 120;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      transition: opacity 0.25s;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrap">
+
+    <!-- ==================== LOGIN SCREEN ==================== -->
+    <section id="loginScreen" class="login-screen">
+      <div class="login-card">
+        <div class="brand-center">
+          <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+            <polygon points="32,4 58,19 58,45 32,60 6,45 6,19" fill="rgba(245,196,0,0.06)" stroke="#f5c400" stroke-width="3.2"/>
+            <circle cx="32" cy="32" r="7" fill="none" stroke="#f5c400" stroke-width="2.6"/>
+            <circle cx="19" cy="20" r="4.5" fill="none" stroke="#f5c400" stroke-width="2.2"/>
+            <circle cx="45" cy="20" r="4.5" fill="none" stroke="#f5c400" stroke-width="2.2"/>
+            <circle cx="19" cy="44" r="4.5" fill="none" stroke="#f5c400" stroke-width="2.2"/>
+            <circle cx="45" cy="44" r="4.5" fill="none" stroke="#f5c400" stroke-width="2.2"/>
+            <line x1="23" y1="24" x2="27" y2="27.5" stroke="#f5c400" stroke-width="2.4"/>
+            <line x1="41" y1="24" x2="37" y2="27.5" stroke="#f5c400" stroke-width="2.4"/>
+            <line x1="23" y1="40" x2="27" y2="36.5" stroke="#f5c400" stroke-width="2.4"/>
+            <line x1="41" y1="40" x2="37" y2="36.5" stroke="#f5c400" stroke-width="2.4"/>
+          </svg>
+          <div class="brand-title">DRONE TEAM | KEMET RP</div>
+          <div class="brand-subtitle">بوابة العمليات والتقارير الميدانية</div>
+        </div>
+
+        <div id="setupBanner" class="warn-box hidden">
+          ⚠️ لم يتم ربط رابط Google Apps Script بعد. الصق رابط الويب آب (الذي ينتهي بـ <span class="mono">/exec</span>) داخل المتغير <span class="mono">SCRIPT_URL</span> في أعلى كود الـ JavaScript داخل ملف <span class="mono">index.html</span>.
+        </div>
+
+        <div class="info-box">
+          <span>🔒</span>
+          <div>الدخول مخصص لأعضاء الوحدة فقط. أدخل كود العضو وكلمة المرور الخاصة بك للوصول إلى نظام التقارير.</div>
+        </div>
+
+        <form id="loginForm" autocomplete="on">
+          <div class="field">
+            <label for="loginCode">كود العضو</label>
+            <input id="loginCode" name="username" type="text" placeholder="مثال: DT-01" autocomplete="username" required dir="ltr" />
+          </div>
+
+          <div class="field">
+            <label for="loginPassword">كلمة المرور</label>
+            <div class="password-wrap">
+              <input id="loginPassword" name="password" type="password" placeholder="أدخل كلمة المرور" autocomplete="current-password" required dir="ltr" />
+              <button type="button" class="pw-toggle" id="togglePwBtn" title="إظهار / إخفاء كلمة المرور" aria-label="إظهار أو إخفاء كلمة المرور">👁</button>
+            </div>
+          </div>
+
+          <button id="loginBtn" type="submit" class="btn btn-primary btn-block">
+            تسجيل الدخول
+          </button>
+
+          <div id="loginError" class="alert alert-err hidden" role="alert"></div>
+        </form>
+
+        <div class="login-footer">
+          جميع الحسابات والتقارير محفوظة ومحققة على الخادم — لا توجد أسماء أو كلمات مرور مكشوفة في الواجهة.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PORTAL APP ==================== -->
+    <div id="portalScreen" class="hidden">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="top-brand">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <polygon points="32,4 58,19 58,45 32,60 6,45 6,19" fill="rgba(245,196,0,0.08)" stroke="#f5c400" stroke-width="3.5"/>
+              <circle cx="32" cy="32" r="7" fill="none" stroke="#f5c400" stroke-width="2.8"/>
+              <circle cx="20" cy="21" r="4" fill="none" stroke="#f5c400" stroke-width="2.3"/>
+              <circle cx="44" cy="21" r="4" fill="none" stroke="#f5c400" stroke-width="2.3"/>
+              <circle cx="20" cy="43" r="4" fill="none" stroke="#f5c400" stroke-width="2.3"/>
+              <circle cx="44" cy="43" r="4" fill="none" stroke="#f5c400" stroke-width="2.3"/>
+            </svg>
+            <div>
+              <div class="top-brand-name">DRONE TEAM | KEMET RP</div>
+              <div class="top-brand-sub">بوابة التقارير والعمليات الميدانية</div>
+            </div>
+          </div>
+
+          <div class="top-user">
+            <div class="user-pill">
+              <span id="navUserCode" class="user-code"></span>
+              <span id="navUserName"></span>
+              <span id="navUserRole" class="role-tag"></span>
+            </div>
+            <button id="logoutBtn" type="button" class="btn btn-ghost btn-sm">تسجيل الخروج</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-container">
+        <nav class="tabs-bar" aria-label="أقسام البوابة">
+          <button type="button" class="tab-btn active" data-tab="submit">📝 إرسال تقرير جديد</button>
+          <button type="button" class="tab-btn" data-tab="mine">📂 تقاريري</button>
+          <button type="button" class="tab-btn admin-only hidden" data-tab="admin">🛡️ لوحة القيادة والتقارير</button>
+          <button type="button" class="tab-btn admin-only hidden" data-tab="members">👥 إدارة الأعضاء</button>
+          <button type="button" class="tab-btn" data-tab="account">⚙️ حسابي</button>
+        </nav>
+
+        <!-- ===== TAB 1: Submit Report ===== -->
+        <section id="tab-submit" class="tab-panel">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">إرسال تقرير ميداني جديد</h2>
+                <p class="card-subtitle">يصل التقرير مباشرة إلى لوحة القيادة (ولروم الديسكورد في حال تفعيل الويبهوك من Apps Script).</p>
+              </div>
+              <span id="draftStatus" class="draft-status"></span>
+            </div>
+
+            <form id="reportForm">
+              <div class="form-grid">
+                <div>
+                  <label for="rType">نوع التقرير <span class="req">*</span></label>
+                  <select id="rType" required>
+                    <option value="">— اختر نوع التقرير —</option>
+                    <option value="رصد ميداني">رصد ميداني</option>
+                    <option value="مطاردة">مطاردة</option>
+                    <option value="مخالفة داخلية">مخالفة داخلية</option>
+                    <option value="تدريب">تدريب</option>
+                    <option value="تقرير إشرافي">تقرير إشرافي</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="rPatrol">رقم الدورية <span class="req">*</span></label>
+                  <input id="rPatrol" type="text" placeholder="مثال: P-04 أو D-12" required />
+                </div>
+
+                <div>
+                  <label for="rPlayerId">معرّف اللاعب (Player ID)</label>
+                  <input id="rPlayerId" type="text" placeholder="اختياري (مثال: 1425)" dir="ltr" />
+                </div>
+
+                <div>
+                  <label for="rViolation">نوع المخالفة / الحالة</label>
+                  <select id="rViolation">
+                    <option value="رصد اعتيادي / متابعة">رصد اعتيادي / متابعة</option>
+                    <option value="هروب من الدورية / مطاردة">هروب من الدورية / مطاردة</option>
+                    <option value="تجاوز سرعة / قيادة متهورة">تجاوز سرعة / قيادة متهورة</option>
+                    <option value="حيازة سلاح / تهديد">حيازة سلاح / تهديد</option>
+                    <option value="مخالفة قوانين RP (RDM / VDM / Fail RP)">مخالفة قوانين RP (RDM / VDM / Fail RP)</option>
+                    <option value="مخالفة داخلية للفريق">مخالفة داخلية للفريق</option>
+                    <option value="مهمة تدريبية">مهمة تدريبية</option>
+                    <option value="أخرى (موضحة بالتفاصيل)">أخرى (موضحة بالتفاصيل)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="rLocation">الموقع / المنطقة</label>
+                  <input id="rLocation" type="text" placeholder="مثال: وسط المدينة / الطريق السريع" />
+                </div>
+
+                <div>
+                  <label for="rEvidence">رابط الدليل (فيديو أو صورة)</label>
+                  <input id="rEvidence" type="url" placeholder="https://..." dir="ltr" />
+                </div>
+
+                <div class="span-2">
+                  <label for="rNotes">تفاصيل الواقعة وملاحظات المراقب <span class="req">*</span></label>
+                  <textarea id="rNotes" maxlength="3000" placeholder="اكتب ما تم رصده بدقة: الوقت التقريبي، وصف المركبة أو اللاعب، مسار التحرك، والإجراء المتخذ..." required></textarea>
+                  <div class="draft-status" style="margin-top:4px;text-align:left;"><span id="notesCount">0</span> / 3000</div>
+                </div>
+              </div>
+
+              <div id="submitFeedback" class="alert hidden"></div>
+
+              <div class="form-actions">
+                <button type="button" id="clearDraftBtn" class="btn btn-ghost">مسح النموذج</button>
+                <button type="submit" id="submitReportBtn" class="btn btn-primary">إرسال التقرير</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- ===== TAB 2: My Reports ===== -->
+        <section id="tab-mine" class="tab-panel hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">تقاريري المرسلة</h2>
+                <p class="card-subtitle">تظهر هنا تقاريرك فقط وحالة مراجعتها من القيادة.</p>
+              </div>
+              <button type="button" id="refreshMineBtn" class="btn btn-ghost btn-sm">🔄 تحديث</button>
+            </div>
+
+            <div class="toolbar">
+              <input id="mineSearch" type="search" placeholder="بحث برقم التقرير أو الدورية أو معرّف اللاعب أو التفاصيل..." />
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>رقم التقرير</th>
+                    <th>التاريخ</th>
+                    <th>النوع</th>
+                    <th>الدورية</th>
+                    <th>ID اللاعب</th>
+                    <th>الحالة</th>
+                    <th>ملاحظات الإدارة</th>
+                  </tr>
+                </thead>
+                <tbody id="mineTableBody">
+                  <tr><td colspan="7" class="empty-state">اضغط تحديث أو أرسل أول تقرير لك.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== TAB 3: Admin Dashboard ===== -->
+        <section id="tab-admin" class="tab-panel hidden">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">إجمالي التقارير</div>
+              <div id="statTotal" class="stat-value stat-gold">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">قيد المراجعة</div>
+              <div id="statPending" class="stat-value stat-warn">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">مقبولة</div>
+              <div id="statApproved" class="stat-value stat-ok">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">مرفوضة</div>
+              <div id="statRejected" class="stat-value stat-err">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">تقارير اليوم</div>
+              <div id="statToday" class="stat-value">0</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">جميع تقارير الفريق</h2>
+                <p class="card-subtitle">اضغط على أي تقرير لفتحه، مراجعة الدليل، وتغيير حالته وإضافة ملاحظاتك.</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" id="exportCsvBtn" class="btn btn-ghost btn-sm">📥 تصدير CSV (Excel)</button>
+                <button type="button" id="refreshAdminBtn" class="btn btn-ghost btn-sm">🔄 تحديث</button>
+              </div>
+            </div>
+
+            <div class="toolbar">
+              <input id="adminSearch" type="search" placeholder="بحث بالكود أو الاسم أو رقم التقرير أو اللاعب أو الموقع..." />
+              <select id="adminFilterType">
+                <option value="">كل الأنواع</option>
+                <option value="رصد ميداني">رصد ميداني</option>
+                <option value="مطاردة">مطاردة</option>
+                <option value="مخالفة داخلية">مخالفة داخلية</option>
+                <option value="تدريب">تدريب</option>
+                <option value="تقرير إشرافي">تقرير إشرافي</option>
+              </select>
+              <select id="adminFilterStatus">
+                <option value="">كل الحالات</option>
+                <option value="قيد المراجعة">قيد المراجعة</option>
+                <option value="مقبول">مقبول</option>
+                <option value="مرفوض">مرفوض</option>
+              </select>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>رقم التقرير</th>
+                    <th>التاريخ</th>
+                    <th>العضو</th>
+                    <th>النوع</th>
+                    <th>الدورية</th>
+                    <th>ID اللاعب</th>
+                    <th>الحالة</th>
+                    <th>إجراء</th>
+                  </tr>
+                </thead>
+                <tbody id="adminTableBody">
+                  <tr><td colspan="8" class="empty-state">جاري التحميل...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== TAB 4: Admin Members ===== -->
+        <section id="tab-members" class="tab-panel hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">إضافة عضو جديد</h2>
+                <p class="card-subtitle">اترك كلمة المرور فارغة لتوليد كلمة مرور عشوائية آمنة تلقائياً.</p>
+              </div>
+            </div>
+
+            <form id="addMemberForm">
+              <div class="form-grid">
+                <div>
+                  <label for="mCode">كود العضو <span class="req">*</span></label>
+                  <input id="mCode" type="text" placeholder="مثال: DT-14" dir="ltr" required />
+                </div>
+                <div>
+                  <label for="mName">الاسم <span class="req">*</span></label>
+                  <input id="mName" type="text" placeholder="اسم العضو في الفريق" required />
+                </div>
+                <div>
+                  <label for="mRank">الرتبة <span class="req">*</span></label>
+                  <select id="mRank" required>
+                    <option value="طيار درون">طيار درون</option>
+                    <option value="طيار أول">طيار أول</option>
+                    <option value="مراقب جوي">مراقب جوي</option>
+                    <option value="متدرب">متدرب</option>
+                    <option value="مشرف">مشرف</option>
+                    <option value="نائب القائد">نائب القائد</option>
+                    <option value="قائد الوحدة">قائد الوحدة</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="mRole">الصلاحية <span class="req">*</span></label>
+                  <select id="mRole" required>
+                    <option value="pilot">طيار (إرسال ورؤية تقاريره فقط)</option>
+                    <option value="admin">قيادة / مشرف (رؤية كل التقارير وإدارة الأعضاء)</option>
+                  </select>
+                </div>
+                <div class="span-2">
+                  <label for="mPassword">كلمة مرور مخصصة (اختياري)</label>
+                  <input id="mPassword" type="text" placeholder="اتركها فارغة للتوليد التلقائي (أو 6 أحرف على الأقل)" dir="ltr" />
+                </div>
+              </div>
+
+              <div class="form-actions" style="justify-content:flex-end;">
+                <button type="submit" id="addMemberBtn" class="btn btn-primary">➕ إضافة العضو</button>
+              </div>
+            </form>
+
+            <div id="memberFeedback" class="alert hidden"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">قائمة أعضاء الوحدة</h2>
+                <p class="card-subtitle">لا تُعرض كلمات المرور الحالية هنا — يمكنك إعادة تعيين كلمة مرور أي عضو بنقرة واحدة.</p>
+              </div>
+              <button type="button" id="refreshMembersBtn" class="btn btn-ghost btn-sm">🔄 تحديث</button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>الكود</th>
+                    <th>الاسم</th>
+                    <th>الرتبة</th>
+                    <th>الصلاحية</th>
+                    <th>الحالة</th>
+                    <th>إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="membersTableBody">
+                  <tr><td colspan="6" class="empty-state">جاري التحميل...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== TAB 5: Account ===== -->
+        <section id="tab-account" class="tab-panel hidden">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">بيانات حسابي</h2>
+            </div>
+            <div class="detail-grid" id="accountDetails"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">تغيير كلمة المرور</h2>
+                <p class="card-subtitle">احفظ كلمة المرور الجديدة في مكان آمن ولا تشاركها مع أي شخص.</p>
+              </div>
+            </div>
+
+            <form id="changePwForm" style="max-width:440px;">
+              <div class="field">
+                <label for="oldPw">كلمة المرور الحالية</label>
+                <input id="oldPw" type="password" dir="ltr" required autocomplete="current-password" />
+              </div>
+              <div class="field">
+                <label for="newPw">كلمة المرور الجديدة (6 أحرف على الأقل)</label>
+                <input id="newPw" type="password" dir="ltr" minlength="6" required autocomplete="new-password" />
+              </div>
+              <div class="field">
+                <label for="confirmPw">تأكيد كلمة المرور الجديدة</label>
+                <input id="confirmPw" type="password" dir="ltr" minlength="6" required autocomplete="new-password" />
+              </div>
+              <button type="submit" id="changePwBtn" class="btn btn-primary">تحديث كلمة المرور</button>
+              <div id="pwFeedback" class="alert hidden"></div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ==================== REPORT MODAL ==================== -->
+    <div id="reportModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <div class="modal-head">
+          <h3 id="modalTitle" style="color:var(--gold);font-size:1.1rem;">تفاصيل التقرير</h3>
+          <button type="button" class="modal-close" id="closeReportModal" aria-label="إغلاق">✕</button>
+        </div>
+        <div id="reportModalContent"></div>
+      </div>
+    </div>
+
+    <!-- ==================== CREDENTIALS MODAL ==================== -->
+    <div id="credModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal" style="max-width:480px;">
+        <div class="modal-head">
+          <h3 style="color:var(--gold);font-size:1.05rem;">🔑 بيانات الدخول الجاهزة</h3>
+          <button type="button" class="modal-close" id="closeCredModal" aria-label="إغلاق">✕</button>
+        </div>
+        <p style="font-size:0.88rem;color:var(--muted);">انسخ البيانات التالية وأرسلها للعضو في الخاص على Discord. لن تظهر كلمة المرور هنا مرة أخرى بعد الإغلاق (تبقى محفوظة في شيت Members الخاص بك فقط).</p>
+        <div class="cred-box">
+          <div>
+            <div><strong>الكود:</strong> <span id="credCode" class="mono" style="color:var(--gold);"></span></div>
+            <div><strong>كلمة المرور:</strong> <span id="credPass" class="mono"></span></div>
+          </div>
+          <button type="button" id="copyCredBtn" class="btn btn-primary btn-sm">نسخ البيانات</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // الصق هنا رابط Web App الخاص بـ Google Apps Script (ينتهي بـ /exec)
+    // مثال: "https://script.google.com/macros/s/AKfycb.../exec"
+    // =========================================================================
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzIa-th6v2jDACo_Fp8AnrYUHUslX2v3dd4D-N21U74kg49dHncaLTjF12hHg--d58yfA/exec";
+
+    const TOKEN_KEY = "dt_kemet_session_token";
+    const DRAFT_PREFIX = "dt_kemet_draft_";
+
+    const state = {
+      token: localStorage.getItem(TOKEN_KEY) || "",
+      user: null,
+      myReports: [],
+      allReports: [],
+      members: [],
+      activeTab: "submit",
+      activeReport: null,
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    /* ==================== Utilities ==================== */
+
+    function escapeHtml(val) {
+      return String(val === null || val === undefined ? "" : val)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeUrl(url) {
+      const s = String(url || "").trim();
+      return /^https?:\/\/[^\s]+$/i.test(s) ? s : "";
+    }
+
+    function isConfigured() {
+      return /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/i.test(SCRIPT_URL.trim());
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 3000);
+    }
+
+    function setAlert(id, msg, type) {
+      const el = $(id);
+      if (!msg) {
+        el.className = "alert hidden";
+        el.innerHTML = "";
+        return;
+      }
+      el.className = "alert alert-" + (type || "err");
+      el.textContent = msg;
+    }
+
+    function setBtnLoading(btn, loading, normalText) {
+      if (loading) {
+        btn.disabled = true;
+        btn.dataset.prev = btn.innerHTML;
+        btn.innerHTML = '<span class="spinner"></span> جاري التنفيذ...';
+      } else {
+        btn.disabled = false;
+        btn.innerHTML = normalText || btn.dataset.prev || btn.innerHTML;
+      }
+    }
+
+    function statusBadge(status) {
+      if (status === "مقبول") return '<span class="badge badge-approved">✔ مقبول</span>';
+      if (status === "مرفوض") return '<span class="badge badge-rejected">✖ مرفوض</span>';
+      return '<span class="badge badge-pending">⏳ قيد المراجعة</span>';
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("تم النسخ بنجاح");
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("تم النسخ بنجاح");
+      }
+    }
+
+    /* ==================== API Client ==================== */
+    // Uses text/plain;charset=utf-8 to avoid CORS preflight with Google Apps Script
+    async function api(payload) {
+      if (!isConfigured()) {
+        return {
+          ok: false,
+          error: "النظام غير مربوط برابط Google Apps Script بعد. راجع المتغير SCRIPT_URL في ملف index.html.",
+        };
+      }
+      try {
+        const res = await fetch(SCRIPT_URL.trim(), {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          redirect: "follow",
+          body: JSON.stringify(payload),
+        });
+        const text = await res.text();
+        let json;
+        try {
+          json = JSON.parse(text);
+        } catch {
+          return {
+            ok: false,
+            error: "استجابة غير متوقعة من الخادم. تأكد من نشر Web App مع اختيار Who has access: Anyone.",
+          };
+        }
+        if (json.code === "SESSION_EXPIRED") {
+          clearSessionAndShowLogin("انتهت صلاحية الجلسة. يرجى تسجيل الدخول مرة أخرى.");
+        }
+        return json;
+      } catch (err) {
+        return {
+          ok: false,
+          error: "تعذر الاتصال بالخادم. تحقق من الإنترنت ومن صحة رابط SCRIPT_URL.",
+        };
+      }
+    }
+
+    /* ==================== Session & Navigation ==================== */
+
+    function clearSessionAndShowLogin(errMsg) {
+      state.token = "";
+      state.user = null;
+      localStorage.removeItem(TOKEN_KEY);
+      $("portalScreen").classList.add("hidden");
+      $("loginScreen").classList.remove("hidden");
+      $("loginPassword").value = "";
+      setAlert("loginError", errMsg || "", "err");
+    }
+
+    function enterPortal(user) {
+      state.user = user;
+      $("loginScreen").classList.add("hidden");
+      $("portalScreen").classList.remove("hidden");
+
+      $("navUserCode").textContent = user.code;
+      $("navUserName").textContent = user.name + " (" + user.rank + ")";
+      const roleEl = $("navUserRole");
+      if (user.role === "admin") {
+        roleEl.textContent = "قيادة";
+        roleEl.className = "role-tag role-admin";
+      } else {
+        roleEl.textContent = "طيار";
+        roleEl.className = "role-tag role-pilot";
+      }
+
+      document.querySelectorAll(".admin-only").forEach((el) => {
+        el.classList.toggle("hidden", user.role !== "admin");
+      });
+
+      renderAccountInfo();
+      loadDraft();
+      switchTab("submit");
+    }
+
+    function switchTab(tabName) {
+      if ((tabName === "admin" || tabName === "members") && (!state.user || state.user.role !== "admin")) {
+        tabName = "submit";
+      }
+      state.activeTab = tabName;
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".tab-panel").forEach((p) => {
+        p.classList.toggle("hidden", p.id !== "tab-" + tabName);
+      });
+
+      if (tabName === "mine") loadMyReports();
+      if (tabName === "admin") loadAllReports();
+      if (tabName === "members") loadMembers();
+    }
+
+    /* ==================== Draft Auto-Save ==================== */
+
+    function draftKey() {
+      return DRAFT_PREFIX + (state.user ? state.user.code : "anon");
+    }
+
+    function saveDraft() {
+      if (!state.user) return;
+      const draft = {
+        reportType: $("rType").value,
+        patrolNumber: $("rPatrol").value,
+        playerId: $("rPlayerId").value,
+        violationType: $("rViolation").value,
+        location: $("rLocation").value,
+        evidenceUrl: $("rEvidence").value,
+        notes: $("rNotes").value,
+      };
+      localStorage.setItem(draftKey(), JSON.stringify(draft));
+      $("notesCount").textContent = draft.notes.length;
+      $("draftStatus").textContent = "تم حفظ المسودة محلياً";
+    }
+
+    function loadDraft() {
+      $("notesCount").textContent = "0";
+      $("draftStatus").textContent = "";
+      try {
+        const raw = localStorage.getItem(draftKey());
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (d.reportType) $("rType").value = d.reportType;
+        if (d.patrolNumber) $("rPatrol").value = d.patrolNumber;
+        if (d.playerId) $("rPlayerId").value = d.playerId;
+        if (d.violationType) $("rViolation").value = d.violationType;
+        if (d.location) $("rLocation").value = d.location;
+        if (d.evidenceUrl) $("rEvidence").value = d.evidenceUrl;
+        if (d.notes) {
+          $("rNotes").value = d.notes;
+          $("notesCount").textContent = d.notes.length;
+        }
+        $("draftStatus").textContent = "تم استرجاع مسودة محفوظة";
+      } catch {}
+    }
+
+    function clearDraft() {
+      $("reportForm").reset();
+      $("notesCount").textContent = "0";
+      $("draftStatus").textContent = "";
+      if (state.user) localStorage.removeItem(draftKey());
+    }
+
+    /* ==================== Reports Views ==================== */
+
+    async function loadMyReports() {
+      const tbody = $("mineTableBody");
+      tbody.innerHTML = '<tr><td colspan="7" class="empty-state"><span class="spinner spinner-light"></span> جاري جلب تقاريرك...</td></tr>';
+      const res = await api({ action: "my_reports", token: state.token });
+      if (!res.ok) {
+        tbody.innerHTML = '<tr><td colspan="7" class="empty-state" style="color:#fca5a5;">' + escapeHtml(res.error) + '</td></tr>';
+        return;
+      }
+      state.myReports = res.reports || [];
+      renderMyReports();
+    }
+
+    function renderMyReports() {
+      const q = $("mineSearch").value.trim().toLowerCase();
+      const filtered = state.myReports.filter((r) => {
+        if (!q) return true;
+        return [r.reportId, r.reportType, r.patrolNumber, r.playerId, r.location, r.notes, r.status]
+          .join(" ")
+          .toLowerCase()
+          .includes(q);
+      });
+      const tbody = $("mineTableBody");
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="empty-state">لا توجد تقارير مطابقة حالياً.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = filtered.map((r) => `
+        <tr class="clickable" data-view-mine="${escapeHtml(r.reportId)}">
+          <td><span class="mono" style="color:var(--gold);font-weight:700;">${escapeHtml(r.reportId)}</span></td>
+          <td><span class="mono" style="font-size:0.8rem;color:var(--muted);">${escapeHtml(r.submittedAt)}</span></td>
+          <td>${escapeHtml(r.reportType)}</td>
+          <td>${escapeHtml(r.patrolNumber)}</td>
+          <td><span class="mono">${escapeHtml(r.playerId || "—")}</span></td>
+          <td>${statusBadge(r.status)}</td>
+          <td style="max-width:220px;color:var(--muted);">${escapeHtml(r.adminNotes || "—")}</td>
+        </tr>
+      `).join("");
+    }
+
+    async function loadAllReports() {
+      const tbody = $("adminTableBody");
+      tbody.innerHTML = '<tr><td colspan="8" class="empty-state"><span class="spinner spinner-light"></span> جاري تحميل جميع التقارير...</td></tr>';
+      const res = await api({ action: "all_reports", token: state.token });
+      if (!res.ok) {
+        tbody.innerHTML = '<tr><td colspan="8" class="empty-state" style="color:#fca5a5;">' + escapeHtml(res.error) + '</td></tr>';
+        return;
+      }
+      state.allReports = res.reports || [];
+      const s = res.stats || { total: 0, pending: 0, approved: 0, rejected: 0, today: 0 };
+      $("statTotal").textContent = s.total;
+      $("statPending").textContent = s.pending;
+      $("statApproved").textContent = s.approved;
+      $("statRejected").textContent = s.rejected;
+      $("statToday").textContent = s.today;
+      renderAdminReports();
+    }
+
+    function getFilteredAdminReports() {
+      const q = $("adminSearch").value.trim().toLowerCase();
+      const t = $("adminFilterType").value;
+      const st = $("adminFilterStatus").value;
+      return state.allReports.filter((r) => {
+        if (t && r.reportType !== t) return false;
+        if (st && r.status !== st) return false;
+        if (q) {
+          const hay = [
+            r.reportId, r.memberCode, r.memberName, r.memberRank,
+            r.reportType, r.patrolNumber, r.playerId, r.violationType,
+            r.location, r.notes, r.adminNotes
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderAdminReports() {
+      const filtered = getFilteredAdminReports();
+      const tbody = $("adminTableBody");
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="8" class="empty-state">لا توجد تقارير مطابقة لخيارات البحث.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = filtered.map((r) => `
+        <tr class="clickable" data-view-admin="${escapeHtml(r.reportId)}">
+          <td><span class="mono" style="color:var(--gold);font-weight:700;">${escapeHtml(r.reportId)}</span></td>
+          <td><span class="mono" style="font-size:0.8rem;color:var(--muted);">${escapeHtml(r.submittedAt)}</span></td>
+          <td><strong style="color:var(--gold);">${escapeHtml(r.memberCode)}</strong> — ${escapeHtml(r.memberName)}</td>
+          <td>${escapeHtml(r.reportType)}</td>
+          <td>${escapeHtml(r.patrolNumber)}</td>
+          <td><span class="mono">${escapeHtml(r.playerId || "—")}</span></td>
+          <td>${statusBadge(r.status)}</td>
+          <td><button type="button" class="btn btn-ghost btn-sm">مراجعة</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function openReportModal(report, isAdminView) {
+      state.activeReport = report;
+      $("modalTitle").textContent = "تقرير " + report.reportId;
+
+      const link = safeUrl(report.evidenceUrl);
+      const evidenceHtml = link
+        ? `<a class="evidence-link" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link)}</a>`
+        : "لا يوجد دليل مرفق";
+
+      let html = `
+        <div class="detail-grid">
+          <div class="detail-item"><div class="detail-label">رقم التقرير</div><div class="detail-value mono" style="color:var(--gold);">${escapeHtml(report.reportId)}</div></div>
+          <div class="detail-item"><div class="detail-label">تاريخ الإرسال</div><div class="detail-value mono">${escapeHtml(report.submittedAt)}</div></div>
+          <div class="detail-item"><div class="detail-label">العضو والرتبة</div><div class="detail-value">${escapeHtml(report.memberCode)} — ${escapeHtml(report.memberName)} (${escapeHtml(report.memberRank)})</div></div>
+          <div class="detail-item"><div class="detail-label">الحالة الحالية</div><div class="detail-value">${statusBadge(report.status)}</div></div>
+          <div class="detail-item"><div class="detail-label">نوع التقرير</div><div class="detail-value">${escapeHtml(report.reportType)}</div></div>
+          <div class="detail-item"><div class="detail-label">رقم الدورية</div><div class="detail-value">${escapeHtml(report.patrolNumber)}</div></div>
+          <div class="detail-item"><div class="detail-label">معرّف اللاعب (ID)</div><div class="detail-value mono">${escapeHtml(report.playerId || "—")}</div></div>
+          <div class="detail-item"><div class="detail-label">نوع المخالفة / الحالة</div><div class="detail-value">${escapeHtml(report.violationType || "—")}</div></div>
+          <div class="detail-item"><div class="detail-label">الموقع / المنطقة</div><div class="detail-value">${escapeHtml(report.location || "—")}</div></div>
+          <div class="detail-item"><div class="detail-label">رابط الدليل</div><div class="detail-value">${evidenceHtml}</div></div>
+        </div>
+        <label>تفاصيل الواقعة</label>
+        <div class="detail-notes">${escapeHtml(report.notes)}</div>
+      `;
+
+      if (report.reviewedBy) {
+        html += `<div class="detail-item" style="margin-bottom:16px;"><div class="detail-label">آخر مراجعة</div><div class="detail-value">${escapeHtml(report.reviewedBy)} — <span class="mono" style="font-size:0.82rem;color:var(--muted);">${escapeHtml(report.reviewedAt)}</span></div></div>`;
+      }
+
+      if (isAdminView && state.user && state.user.role === "admin") {
+        html += `
+          <div style="border-top:1px solid var(--border);padding-top:16px;margin-top:8px;">
+            <h4 style="margin-bottom:12px;color:var(--gold);">قرار القيادة / المراجعة</h4>
+            <div class="field">
+              <label for="modStatus">تحديث الحالة</label>
+              <select id="modStatus">
+                <option value="قيد المراجعة"${report.status === "قيد المراجعة" ? " selected" : ""}>قيد المراجعة</option>
+                <option value="مقبول"${report.status === "مقبول" ? " selected" : ""}>مقبول</option>
+                <option value="مرفوض"${report.status === "مرفوض" ? " selected" : ""}>مرفوض</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="modAdminNotes">ملاحظات الإدارة للعضو</label>
+              <textarea id="modAdminNotes" style="min-height:80px;" placeholder="ملاحظة تظهر للعضو عند عرض تقريره...">${escapeHtml(report.adminNotes || "")}</textarea>
+            </div>
+            <div id="modFeedback" class="alert hidden"></div>
+            <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:12px;">
+              <button type="button" id="saveReviewBtn" class="btn btn-primary">حفظ المراجعة</button>
+            </div>
+          </div>
+        `;
+      } else if (report.adminNotes) {
+        html += `<label>ملاحظات الإدارة</label><div class="detail-notes" style="border-color:rgba(245,196,0,0.35);">${escapeHtml(report.adminNotes)}</div>`;
+      }
+
+      $("reportModalContent").innerHTML = html;
+      $("reportModal").classList.remove("hidden");
+
+      const saveBtn = $("saveReviewBtn");
+      if (saveBtn) {
+        saveBtn.addEventListener("click", async () => {
+          setBtnLoading(saveBtn, true);
+          const newStatus = $("modStatus").value;
+          const adminNotes = $("modAdminNotes").value.trim();
+          const res = await api({
+            action: "update_report",
+            token: state.token,
+            reportId: report.reportId,
+            status: newStatus,
+            adminNotes: adminNotes,
+          });
+          setBtnLoading(saveBtn, false, "حفظ المراجعة");
+          if (!res.ok) {
+            setAlert("modFeedback", res.error, "err");
+            return;
+          }
+          showToast("تم تحديث حالة التقرير " + report.reportId);
+          $("reportModal").classList.add("hidden");
+          loadAllReports();
+        });
+      }
+    }
+
+    function exportAdminCsv() {
+      const rows = getFilteredAdminReports();
+      if (!rows.length) {
+        showToast("لا توجد بيانات لتصديرها");
+        return;
+      }
+      const csvCell = (v) => {
+        let s = String(v === null || v === undefined ? "" : v);
+        if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+        return '"' + s.replace(/"/g, '""') + '"';
+      };
+      const headers = [
+        "ReportID", "SubmittedAt", "MemberCode", "MemberName", "MemberRank",
+        "ReportType", "PatrolNumber", "PlayerID", "ViolationType", "Location",
+        "EvidenceURL", "Notes", "Status", "ReviewedBy", "ReviewedAt", "AdminNotes"
+      ];
+      const lines = [headers.map(csvCell).join(",")];
+      rows.forEach((r) => {
+        lines.push([
+          r.reportId, r.submittedAt, r.memberCode, r.memberName, r.memberRank,
+          r.reportType, r.patrolNumber, r.playerId, r.violationType, r.location,
+          r.evidenceUrl, r.notes, r.status, r.reviewedBy, r.reviewedAt, r.adminNotes
+        ].map(csvCell).join(","));
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "DRONE_TEAM_Reports_" + new Date().toISOString().slice(0, 10) + ".csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("تم تصدير ملف CSV بنجاح");
+    }
+
+    /* ==================== Members Management ==================== */
+
+    function suggestNextCode(members) {
+      let max = 0;
+      members.forEach((m) => {
+        const match = /^DT-(\d+)$/i.exec(m.code || "");
+        if (match) {
+          const n = parseInt(match[1], 10);
+          if (n > max) max = n;
+        }
+      });
+      return "DT-" + String(max + 1).padStart(2, "0");
+    }
+
+    async function loadMembers() {
+      const tbody = $("membersTableBody");
+      tbody.innerHTML = '<tr><td colspan="6" class="empty-state"><span class="spinner spinner-light"></span> جاري تحميل الأعضاء...</td></tr>';
+      const res = await api({ action: "list_members", token: state.token });
+      if (!res.ok) {
+        tbody.innerHTML = '<tr><td colspan="6" class="empty-state" style="color:#fca5a5;">' + escapeHtml(res.error) + '</td></tr>';
+        return;
+      }
+      state.members = res.members || [];
+      if (!$("mCode").value.trim()) {
+        $("mCode").value = suggestNextCode(state.members);
+      }
+      renderMembers();
+    }
+
+    function renderMembers() {
+      const tbody = $("membersTableBody");
+      if (!state.members.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="empty-state">لا يوجد أعضاء مسجلون.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = state.members.map((m) => {
+        const isSelf = state.user && m.code === state.user.code;
+        return `
+          <tr>
+            <td><span class="mono" style="color:var(--gold);font-weight:700;">${escapeHtml(m.code)}</span></td>
+            <td>${escapeHtml(m.name)}</td>
+            <td>${escapeHtml(m.rank)}</td>
+            <td>${m.role === "admin" ? '<span class="role-tag role-admin">قيادة</span>' : '<span class="role-tag role-pilot">طيار</span>'}</td>
+            <td>${m.active ? '<span class="badge badge-approved">نشط</span>' : '<span class="badge badge-inactive">موقوف</span>'}</td>
+            <td>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-ghost btn-sm" data-reset-code="${escapeHtml(m.code)}">🔑 تغيير الباسورد</button>
+                ${isSelf ? "" : (m.active
+                  ? `<button type="button" class="btn btn-danger btn-sm" data-toggle-code="${escapeHtml(m.code)}" data-toggle-active="0">إيقاف</button>`
+                  : `<button type="button" class="btn btn-ok btn-sm" data-toggle-code="${escapeHtml(m.code)}" data-toggle-active="1">تفعيل</button>`)}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function showCredentialsModal(code, password) {
+      $("credCode").textContent = code;
+      $("credPass").textContent = password;
+      $("credModal").classList.remove("hidden");
+    }
+
+    function renderAccountInfo() {
+      if (!state.user) return;
+      $("accountDetails").innerHTML = `
+        <div class="detail-item"><div class="detail-label">كود العضو</div><div class="detail-value mono" style="color:var(--gold);">${escapeHtml(state.user.code)}</div></div>
+        <div class="detail-item"><div class="detail-label">الاسم</div><div class="detail-value">${escapeHtml(state.user.name)}</div></div>
+        <div class="detail-item"><div class="detail-label">الرتبة</div><div class="detail-value">${escapeHtml(state.user.rank)}</div></div>
+        <div class="detail-item"><div class="detail-label">الصلاحية</div><div class="detail-value">${state.user.role === "admin" ? "قيادة / مشرف (عرض كل التقارير وإدارة الأعضاء)" : "طيار (إرسال تقارير وعرض تقاريره فقط)"}</div></div>
+      `;
+    }
+
+    /* ==================== Event Listeners ==================== */
+
+    $("togglePwBtn").addEventListener("click", () => {
+      const inp = $("loginPassword");
+      inp.type = inp.type === "password" ? "text" : "password";
+    });
+
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setAlert("loginError", "");
+      const code = $("loginCode").value.trim().toUpperCase();
+      const password = $("loginPassword").value.trim();
+      const btn = $("loginBtn");
+      setBtnLoading(btn, true);
+      const res = await api({ action: "login", code, password });
+      setBtnLoading(btn, false, "تسجيل الدخول");
+      if (!res.ok) {
+        setAlert("loginError", res.error || "فشل تسجيل الدخول.", "err");
+        return;
+      }
+      state.token = res.token;
+      localStorage.setItem(TOKEN_KEY, res.token);
+      $("loginPassword").value = "";
+      enterPortal(res.user);
+    });
+
+    $("logoutBtn").addEventListener("click", async () => {
+      const token = state.token;
+      clearSessionAndShowLogin("");
+      if (token && isConfigured()) {
+        await api({ action: "logout", token });
+      }
+      showToast("تم تسجيل الخروج");
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    // Draft listeners
+    ["rType", "rPatrol", "rPlayerId", "rViolation", "rLocation", "rEvidence", "rNotes"].forEach((id) => {
+      $(id).addEventListener("input", saveDraft);
+      $(id).addEventListener("change", saveDraft);
+    });
+
+    $("clearDraftBtn").addEventListener("click", () => {
+      clearDraft();
+      setAlert("submitFeedback", "");
+      showToast("تم مسح النموذج");
+    });
+
+    $("reportForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setAlert("submitFeedback", "");
+      const btn = $("submitReportBtn");
+      const report = {
+        reportType: $("rType").value.trim(),
+        patrolNumber: $("rPatrol").value.trim(),
+        playerId: $("rPlayerId").value.trim(),
+        violationType: $("rViolation").value.trim(),
+        location: $("rLocation").value.trim(),
+        evidenceUrl: $("rEvidence").value.trim(),
+        notes: $("rNotes").value.trim(),
+      };
+      setBtnLoading(btn, true);
+      const res = await api({ action: "submit_report", token: state.token, report });
+      setBtnLoading(btn, false, "إرسال التقرير");
+      if (!res.ok) {
+        setAlert("submitFeedback", res.error || "تعذر إرسال التقرير.", "err");
+        return;
+      }
+      clearDraft();
+      const box = $("submitFeedback");
+      box.className = "alert alert-ok";
+      box.innerHTML = `✅ تم استلام التقرير بنجاح! رقم التقرير: <strong class="mono">${escapeHtml(res.reportId)}</strong> <button type="button" class="btn btn-ghost btn-sm" style="margin-right:10px;" id="copyNewReportId">نسخ الرقم</button>`;
+      $("copyNewReportId").addEventListener("click", () => copyText(res.reportId));
+      showToast("تم إرسال التقرير " + res.reportId);
+    });
+
+    $("refreshMineBtn").addEventListener("click", loadMyReports);
+    $("mineSearch").addEventListener("input", renderMyReports);
+    $("mineTableBody").addEventListener("click", (e) => {
+      const tr = e.target.closest("tr[data-view-mine]");
+      if (!tr) return;
+      const report = state.myReports.find((r) => r.reportId === tr.dataset.viewMine);
+      if (report) openReportModal(report, false);
+    });
+
+    $("refreshAdminBtn").addEventListener("click", loadAllReports);
+    $("exportCsvBtn").addEventListener("click", exportAdminCsv);
+    ["adminSearch", "adminFilterType", "adminFilterStatus"].forEach((id) => {
+      $(id).addEventListener("input", renderAdminReports);
+      $(id).addEventListener("change", renderAdminReports);
+    });
+    $("adminTableBody").addEventListener("click", (e) => {
+      const tr = e.target.closest("tr[data-view-admin]");
+      if (!tr) return;
+      const report = state.allReports.find((r) => r.reportId === tr.dataset.viewAdmin);
+      if (report) openReportModal(report, true);
+    });
+
+    $("refreshMembersBtn").addEventListener("click", loadMembers);
+
+    $("addMemberForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setAlert("memberFeedback", "");
+      const btn = $("addMemberBtn");
+      const member = {
+        code: $("mCode").value.trim().toUpperCase(),
+        name: $("mName").value.trim(),
+        rank: $("mRank").value,
+        role: $("mRole").value,
+        password: $("mPassword").value.trim(),
+      };
+      setBtnLoading(btn, true);
+      const res = await api({ action: "add_member", token: state.token, member });
+      setBtnLoading(btn, false, "➕ إضافة العضو");
+      if (!res.ok) {
+        setAlert("memberFeedback", res.error, "err");
+        return;
+      }
+      $("addMemberForm").reset();
+      showCredentialsModal(res.code, res.password);
+      loadMembers();
+    });
+
+    $("membersTableBody").addEventListener("click", async (e) => {
+      const resetBtn = e.target.closest("button[data-reset-code]");
+      if (resetBtn) {
+        const code = resetBtn.dataset.resetCode;
+        if (!confirm("هل تريد توليد كلمة مرور جديدة للعضو " + code + " وإنهاء جلساته الحالية؟")) return;
+        resetBtn.disabled = true;
+        const res = await api({ action: "reset_password", token: state.token, code });
+        resetBtn.disabled = false;
+        if (!res.ok) {
+          showToast(res.error);
+          return;
+        }
+        showCredentialsModal(res.code, res.password);
+        return;
+      }
+
+      const toggleBtn = e.target.closest("button[data-toggle-code]");
+      if (toggleBtn) {
+        const code = toggleBtn.dataset.toggleCode;
+        const active = toggleBtn.dataset.toggleActive === "1";
+        toggleBtn.disabled = true;
+        const res = await api({ action: "toggle_member", token: state.token, code, active });
+        toggleBtn.disabled = false;
+        if (!res.ok) {
+          showToast(res.error);
+          return;
+        }
+        showToast(active ? "تم تفعيل " + code : "تم إيقاف " + code);
+        loadMembers();
+      }
+    });
+
+    $("changePwForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setAlert("pwFeedback", "");
+      const currentPassword = $("oldPw").value.trim();
+      const newPassword = $("newPw").value.trim();
+      const confirmPw = $("confirmPw").value.trim();
+      if (newPassword !== confirmPw) {
+        setAlert("pwFeedback", "كلمة المرور الجديدة وتأكيدها غير متطابقتين.", "err");
+        return;
+      }
+      const btn = $("changePwBtn");
+      setBtnLoading(btn, true);
+      const res = await api({ action: "change_password", token: state.token, currentPassword, newPassword });
+      setBtnLoading(btn, false, "تحديث كلمة المرور");
+      if (!res.ok) {
+        setAlert("pwFeedback", res.error, "err");
+        return;
+      }
+      $("changePwForm").reset();
+      setAlert("pwFeedback", "✅ تم تحديث كلمة المرور بنجاح.", "ok");
+    });
+
+    $("closeReportModal").addEventListener("click", () => $("reportModal").classList.add("hidden"));
+    $("reportModal").addEventListener("click", (e) => {
+      if (e.target === $("reportModal")) $("reportModal").classList.add("hidden");
+    });
+
+    $("closeCredModal").addEventListener("click", () => $("credModal").classList.add("hidden"));
+    $("credModal").addEventListener("click", (e) => {
+      if (e.target === $("credModal")) $("credModal").classList.add("hidden");
+    });
+    $("copyCredBtn").addEventListener("click", () => {
+      const code = $("credCode").textContent;
+      const pass = $("credPass").textContent;
+      const url = location.href.startsWith("http") ? location.href : "";
+      copyText(
+        "بيانات دخول بوابة DRONE TEAM | KEMET RP:\n" +
+        (url ? "الرابط: " + url + "\n" : "") +
+        "كود العضو: " + code + "\n" +
+        "كلمة المرور: " + pass
+      );
+    });
+
+    /* ==================== Boot ==================== */
+    (async function init() {
+      if (!isConfigured()) {
+        $("setupBanner").classList.remove("hidden");
+        return;
+      }
+      if (state.token) {
+        const res = await api({ action: "session", token: state.token });
+        if (res.ok && res.user) {
+          enterPortal(res.user);
+        } else {
+          clearSessionAndShowLogin("");
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
